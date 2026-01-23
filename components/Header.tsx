@@ -50,9 +50,11 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header className="fixed top-0 w-full z-50 flex flex-col font-sans">
-      {/* Top Countdown Bar */}
-      <div className="bg-black text-white py-3 md:py-4 border-b border-gray-800 relative z-50 transition-all">
+    // Mobile: Absolute (scrolls), Desktop: Fixed (sticky header)
+    <header className="absolute md:fixed top-0 w-full z-50 flex flex-col font-sans">
+      
+      {/* Top Countdown Bar - Fixed on Mobile to stay visible */}
+      <div className="fixed top-0 left-0 right-0 z-[60] md:relative md:z-auto bg-black text-white py-3 md:py-4 border-b border-gray-800 transition-all shadow-md md:shadow-none">
          <div className="container mx-auto px-4 flex justify-between items-center font-condensed font-bold uppercase tracking-widest">
             <span className="hidden sm:inline text-iron-red opacity-90 text-sm md:text-lg tracking-[0.2em]">Ironman 70.3 San Juan</span>
             <div className="flex items-center gap-4 w-full sm:w-auto justify-center sm:justify-end">
@@ -82,8 +84,8 @@ export const Header: React.FC = () => {
          </div>
       </div>
 
-      {/* Main Navbar */}
-      <div className={`transition-all duration-300 w-full ${scrolled ? 'bg-iron-dark/95 backdrop-blur-md py-2 shadow-lg' : 'bg-transparent py-4 md:py-6'}`}>
+      {/* Main Navbar - Added Top Margin on Mobile to clear the fixed countdown */}
+      <div className={`transition-all duration-300 w-full mt-[50px] md:mt-0 ${scrolled ? 'bg-iron-dark/95 backdrop-blur-md py-2 shadow-lg' : 'bg-transparent py-4 md:py-6'}`}>
         <div className="container mx-auto px-4 flex justify-between items-center">
           {/* LOGO WANAKO */}
           <div className="flex items-center gap-3">
