@@ -4,7 +4,7 @@ import { Button } from './ui/Button';
 
 export const BikeLogistics: React.FC = () => {
   const handleWhatsApp = () => {
-    window.location.href = 'https://wa.me/14434687891?text=Hola! Quiero reservar el traslado de bicicleta para Ironman 70.3 San Juan ($300.000).';
+    window.open('https://wa.me/14434687891?text=Hola! Quiero reservar el traslado de bicicleta para Ironman 70.3 San Juan ($300.000).', '_blank');
   };
 
   return (
@@ -125,13 +125,7 @@ export const BikeLogistics: React.FC = () => {
                                 </p>
                             </div>
 
-                            <Button 
-                                onClick={handleWhatsApp} 
-                                fullWidth 
-                                variant="primary" 
-                                size="md" 
-                                className="w-full shadow-xl hover:translate-y-[-2px] md:text-xl md:py-5"
-                            >
+                            <Button onClick={handleWhatsApp} fullWidth variant="primary" size="lg" className="w-full shadow-xl hover:translate-y-[-2px]">
                                 QUIERO EL TRASLADO <ArrowRight className="w-5 h-5 ml-2" />
                             </Button>
                         </div>

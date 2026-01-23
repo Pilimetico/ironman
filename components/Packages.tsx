@@ -64,8 +64,7 @@ export const Packages: React.FC = () => {
     const phoneNumber = "14434687891";
     const message = `Hola! Estoy interesado en adquirir el paquete "${title}" para el Ironman 70.3 San Juan. ¿Podrían darme más información?`;
     const encodedMessage = encodeURIComponent(message);
-    // Use location.href for robust mobile redirect
-    window.location.href = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
   };
 
   return (

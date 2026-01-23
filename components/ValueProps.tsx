@@ -69,12 +69,12 @@ export const ValueProps: React.FC = () => {
                  <img 
                     src={benefit.image} 
                     alt={benefit.title} 
-                    className="absolute inset-0 w-full h-full object-cover grayscale-[0.1] blur-[0.5px] opacity-100 md:opacity-85 contrast-[1.1] brightness-[0.85] md:brightness-[0.55] transition-none"
+                    className="absolute inset-0 w-full h-full object-cover grayscale-[0.1] blur-[0.5px] opacity-85 contrast-[1.1] brightness-[0.55] transition-none"
                  />
                  
-                 {/* Intense Dark Gradients (Black Fade) - Lighter on Mobile */}
-                 <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/60 md:from-black/70 md:to-black/80"></div>
-                 <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-black/10 md:from-black/30 md:to-black/30"></div>
+                 {/* Intense Dark Gradients (Black Fade) */}
+                 <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black/80"></div>
+                 <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30"></div>
                  
                  {/* Intermittent Point Marker */}
                  <div className="absolute bottom-4 left-4 flex items-center">

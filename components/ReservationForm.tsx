@@ -70,12 +70,11 @@ ${extrasString}
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
 
-    // Direct redirect for better mobile compatibility (Safari blocks async window.open)
-    window.location.href = whatsappUrl;
-    
-    // Update state to show success screen in case they navigate back
-    setSubmitted(true);
-    setIsSubmitting(false);
+    setTimeout(() => {
+      window.open(whatsappUrl, '_blank');
+      setSubmitted(true);
+      setIsSubmitting(false);
+    }, 1000);
   };
 
   if (submitted) {
@@ -86,12 +85,12 @@ ${extrasString}
           <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-8 shadow-glow animate-bounce-slow">
             <CheckCircle className="w-8 h-8 text-white" />
           </div>
-          <h2 className="text-5xl font-condensed font-black mb-4 uppercase italic">¡Solicitud Generada!</h2>
+          <h2 className="text-5xl font-condensed font-black mb-4 uppercase italic">¡Redirigiendo a WhatsApp!</h2>
           <p className="text-xl text-gray-300 mb-8 font-light">
-             Te hemos redirigido a WhatsApp para finalizar.
+             Si no se abre automáticamente, haz clic en el botón de abajo.
           </p>
           <Button variant="primary" onClick={() => setSubmitted(false)}>
-             Nueva Consulta
+             Volver al Formulario
           </Button>
         </div>
       </section>
@@ -131,8 +130,8 @@ ${extrasString}
             </div>
           </div>
 
-          {/* Form - Padding Reduced on Mobile */}
-          <div className="md:w-3/5 p-4 md:p-8 lg:p-12 bg-white text-gray-800">
+          {/* Form */}
+          <div className="md:w-3/5 p-8 lg:p-12 bg-white text-gray-800">
             <div className="flex items-center justify-between mb-8 border-b border-gray-100 pb-4">
                 <h4 className="font-condensed font-bold text-2xl uppercase text-iron-charcoal">Datos del Viaje</h4>
             </div>
@@ -147,7 +146,7 @@ ${extrasString}
                     type="text" 
                     name="name" 
                     required 
-                    className="w-full px-0 py-3 bg-transparent border-b-2 border-gray-200 focus:border-iron-red outline-none transition-colors font-medium text-base md:text-lg placeholder-gray-300"
+                    className="w-full px-0 py-3 bg-transparent border-b-2 border-gray-200 focus:border-iron-red outline-none transition-colors font-medium text-lg placeholder-gray-300"
                     placeholder="Ej: Juan Pérez"
                     value={formData.name}
                     onChange={handleChange}
@@ -159,7 +158,7 @@ ${extrasString}
                     type="email" 
                     name="email" 
                     required 
-                    className="w-full px-0 py-3 bg-transparent border-b-2 border-gray-200 focus:border-iron-red outline-none transition-colors font-medium text-base md:text-lg placeholder-gray-300"
+                    className="w-full px-0 py-3 bg-transparent border-b-2 border-gray-200 focus:border-iron-red outline-none transition-colors font-medium text-lg placeholder-gray-300"
                     placeholder="juan@email.com"
                     value={formData.email}
                     onChange={handleChange}
@@ -173,7 +172,7 @@ ${extrasString}
                     type="text" 
                     name="country" 
                     required 
-                    className="w-full px-0 py-3 bg-transparent border-b-2 border-gray-200 focus:border-iron-red outline-none transition-colors font-medium text-base md:text-lg"
+                    className="w-full px-0 py-3 bg-transparent border-b-2 border-gray-200 focus:border-iron-red outline-none transition-colors font-medium text-lg"
                     placeholder="Ej: Argentina"
                     value={formData.country}
                     onChange={handleChange}
@@ -186,7 +185,7 @@ ${extrasString}
                     <label className="text-xs font-bold text-iron-charcoal uppercase tracking-wider">Paquete elegido</label>
                     <select 
                         name="package" 
-                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-bold text-iron-charcoal text-base md:text-lg"
+                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-bold text-iron-charcoal"
                         value={formData.package}
                         onChange={handleChange}
                     >
@@ -204,7 +203,7 @@ ${extrasString}
                          <input 
                             type="date" 
                             name="checkinDate" 
-                            className="w-full px-4 py-3 bg-white border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-medium text-gray-700 text-base md:text-lg"
+                            className="w-full px-4 py-3 bg-white border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-medium text-gray-700"
                             value={formData.checkinDate}
                             onChange={handleChange}
                          />
@@ -220,7 +219,7 @@ ${extrasString}
                             type="number" 
                             min="1"
                             name="peopleCount" 
-                            className="w-full px-4 py-3 bg-white border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-medium text-base md:text-lg"
+                            className="w-full px-4 py-3 bg-white border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-medium"
                             value={formData.peopleCount}
                             onChange={handleChange}
                         />
@@ -233,7 +232,7 @@ ${extrasString}
                             type="number" 
                             min="1"
                             name="roomCount" 
-                            className="w-full px-4 py-3 bg-white border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-medium text-base md:text-lg"
+                            className="w-full px-4 py-3 bg-white border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-medium"
                             value={formData.roomCount}
                             onChange={handleChange}
                         />
@@ -273,7 +272,7 @@ ${extrasString}
                 <textarea 
                   name="comments" 
                   rows={2} 
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-medium text-base md:text-lg"
+                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-medium"
                   placeholder="Ej: Requerimientos dietarios, horarios de vuelo, etc."
                   value={formData.comments}
                   onChange={handleChange}
