@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Button } from './ui/Button';
-import { Send, ShieldCheck, CheckCircle } from 'lucide-react';
+import { Send, ShieldCheck, CheckCircle, Calendar, Users, Home } from 'lucide-react';
 
 export const ReservationForm: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -8,32 +8,64 @@ export const ReservationForm: React.FC = () => {
     email: '',
     country: '',
     package: 'Pro',
-    hasBike: 'yes',
-    comments: ''
+    checkinDate: '',
+    peopleCount: '1',
+    roomCount: '1',
+    comments: '',
+    // Extras checkboxes
+    extraTransferPrivate: false,
+    extraTransferShared: false,
+    extraTransferAccreditation: false,
+    extraTransferStart: false,
+    extraBikeTransport: false
   });
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value, type } = e.target;
+    // Handle checkboxes specifically
+    if (type === 'checkbox') {
+      const checked = (e.target as HTMLInputElement).checked;
+      setFormData(prev => ({ ...prev, [name]: checked }));
+    } else {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     
+    // Construct Extras String
+    const extras = [];
+    if (formData.extraTransferPrivate) extras.push("Traslado Aeropuerto Privado");
+    if (formData.extraTransferShared) extras.push("Traslado Aeropuerto Compartido");
+    if (formData.extraTransferAccreditation) extras.push("Traslado Acreditación");
+    if (formData.extraTransferStart) extras.push("Traslado Largada");
+    if (formData.extraBikeTransport) extras.push("Traslado Bici CABA");
+
+    const extrasString = extras.length > 0 ? extras.join(', ') : 'Ninguno';
+
     // Construct WhatsApp message
     const phoneNumber = "14434687891";
-    const message = `*Inscripción a Ironman 70.3 San Juan*
+    const message = `*Nueva Consulta - Ironman 70.3 San Juan*
 ----------------------------------
-*Nombre:* ${formData.name}
+*Atleta:* ${formData.name}
 *Email:* ${formData.email}
 *País:* ${formData.country}
-*Paquete:* ${formData.package}
-*Bicicleta:* ${formData.hasBike === 'yes' ? 'Sí, necesita logística' : 'No'}
-*Comentarios:* ${formData.comments || 'Sin comentarios'}
 ----------------------------------
-Solicito disponibilidad y próximos pasos para mi viaje.`;
+*DETALLES DEL VIAJE*
+*Paquete:* ${formData.package}
+*Fecha Ingreso:* ${formData.checkinDate || 'A definir'}
+*Pasajeros:* ${formData.peopleCount}
+*Habitaciones:* ${formData.roomCount}
+----------------------------------
+*SERVICIOS ADICIONALES*
+${extrasString}
+----------------------------------
+*Comentarios:* ${formData.comments || 'Sin comentarios'}
+`;
     
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
@@ -101,10 +133,12 @@ Solicito disponibilidad y próximos pasos para mi viaje.`;
           {/* Form */}
           <div className="md:w-3/5 p-8 lg:p-12 bg-white text-gray-800">
             <div className="flex items-center justify-between mb-8 border-b border-gray-100 pb-4">
-                <h4 className="font-condensed font-bold text-2xl uppercase text-iron-charcoal">Datos del Atleta</h4>
+                <h4 className="font-condensed font-bold text-2xl uppercase text-iron-charcoal">Datos del Viaje</h4>
             </div>
             
             <form onSubmit={handleSubmit} className="space-y-6">
+              
+              {/* Personal Info */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-gray-400 uppercase tracking-wider">Nombre y Apellido</label>
@@ -145,6 +179,7 @@ Solicito disponibilidad y próximos pasos para mi viaje.`;
                   />
               </div>
 
+              {/* Package & Dates Section */}
               <div className="bg-gray-50 p-6 rounded-lg space-y-6 border border-gray-100 mt-6">
                   <div className="space-y-2">
                     <label className="text-xs font-bold text-iron-charcoal uppercase tracking-wider">Paquete elegido</label>
@@ -159,27 +194,86 @@ Solicito disponibilidad y próximos pasos para mi viaje.`;
                         <option value="Full">Paquete Full Week - 6 Noches</option>
                     </select>
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold text-iron-charcoal uppercase tracking-wider">¿Viaja con bicicleta?</label>
-                    <select 
-                        name="hasBike" 
-                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-medium"
-                        value={formData.hasBike}
-                        onChange={handleChange}
-                    >
-                        <option value="yes">Sí, necesito logística</option>
-                        <option value="no">No</option>
-                    </select>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                         <label className="flex items-center gap-2 text-xs font-bold text-iron-charcoal uppercase tracking-wider">
+                            <Calendar className="w-3 h-3 text-iron-red" /> Fecha Ingreso
+                         </label>
+                         <input 
+                            type="date" 
+                            name="checkinDate" 
+                            className="w-full px-4 py-3 bg-white border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-medium text-gray-700"
+                            value={formData.checkinDate}
+                            onChange={handleChange}
+                         />
+                      </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <label className="flex items-center gap-2 text-xs font-bold text-iron-charcoal uppercase tracking-wider">
+                             <Users className="w-3 h-3 text-iron-red" /> Personas
+                        </label>
+                        <input 
+                            type="number" 
+                            min="1"
+                            name="peopleCount" 
+                            className="w-full px-4 py-3 bg-white border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-medium"
+                            value={formData.peopleCount}
+                            onChange={handleChange}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label className="flex items-center gap-2 text-xs font-bold text-iron-charcoal uppercase tracking-wider">
+                            <Home className="w-3 h-3 text-iron-red" /> Habitaciones
+                        </label>
+                        <input 
+                            type="number" 
+                            min="1"
+                            name="roomCount" 
+                            className="w-full px-4 py-3 bg-white border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-medium"
+                            value={formData.roomCount}
+                            onChange={handleChange}
+                        />
+                      </div>
                   </div>
               </div>
 
+              {/* Checkboxes Section */}
+              <div className="pt-2">
+                 <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Servicios Adicionales de Interés</p>
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-y-2 gap-x-4">
+                    <label className="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" name="extraTransferPrivate" checked={formData.extraTransferPrivate} onChange={handleChange} className="w-4 h-4 accent-iron-red rounded border-gray-300" />
+                        <span className="text-sm font-medium text-gray-700 group-hover:text-black">Traslado aeropuerto privado</span>
+                    </label>
+                    <label className="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" name="extraTransferShared" checked={formData.extraTransferShared} onChange={handleChange} className="w-4 h-4 accent-iron-red rounded border-gray-300" />
+                        <span className="text-sm font-medium text-gray-700 group-hover:text-black">Traslado aeropuerto compartido</span>
+                    </label>
+                    <label className="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" name="extraTransferAccreditation" checked={formData.extraTransferAccreditation} onChange={handleChange} className="w-4 h-4 accent-iron-red rounded border-gray-300" />
+                        <span className="text-sm font-medium text-gray-700 group-hover:text-black">Traslado acreditación</span>
+                    </label>
+                    <label className="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" name="extraTransferStart" checked={formData.extraTransferStart} onChange={handleChange} className="w-4 h-4 accent-iron-red rounded border-gray-300" />
+                        <span className="text-sm font-medium text-gray-700 group-hover:text-black">Traslado largada</span>
+                    </label>
+                    <label className="flex items-center gap-3 cursor-pointer group">
+                        <input type="checkbox" name="extraBikeTransport" checked={formData.extraBikeTransport} onChange={handleChange} className="w-4 h-4 accent-iron-red rounded border-gray-300" />
+                        <span className="text-sm font-medium text-gray-700 group-hover:text-black">Traslado Bici CABA</span>
+                    </label>
+                 </div>
+              </div>
+
               <div className="space-y-1">
-                <label className="text-xs font-bold text-gray-400 uppercase tracking-wider">Comentarios</label>
+                <label className="text-xs font-bold text-gray-400 uppercase tracking-wider">Comentarios / Dudas</label>
                 <textarea 
                   name="comments" 
                   rows={2} 
                   className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded focus:border-iron-red outline-none transition-all font-medium"
-                  placeholder="Ej: Requerimientos especiales, acompañantes, etc."
+                  placeholder="Ej: Requerimientos dietarios, horarios de vuelo, etc."
                   value={formData.comments}
                   onChange={handleChange}
                 ></textarea>

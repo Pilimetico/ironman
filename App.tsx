@@ -15,8 +15,8 @@ function App() {
     <div className="min-h-screen bg-white font-sans text-gray-900">
       <Header />
       <Hero />
-      <ValueProps />
       <Packages />
+      <ValueProps />
       <BikeLogistics />
       <Process />
       <Trust />

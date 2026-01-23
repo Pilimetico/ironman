@@ -9,6 +9,7 @@ export interface PackageItem {
   isRecommended?: boolean;
   idealFor: string;
   headerImage: string;
+  imagePosition?: string;
 }
 
 export interface FaqItem {

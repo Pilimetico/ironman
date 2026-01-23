@@ -11,7 +11,8 @@ const packages: PackageItem[] = [
     description: 'La opción esencial para competir y volver.',
     idealFor: 'Atletas express',
     priceFrom: 'USD 890',
-    headerImage: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=1200&auto=format&fit=crop', 
+    headerImage: 'https://i.ibb.co/TMYr5XpY/IMG-20240406-081056073.jpg',
+    imagePosition: 'object-[50%_75%]',
     features: [
       '3 Noches Hotel 4*',
       'Desayuno Nutricional',
@@ -45,7 +46,8 @@ const packages: PackageItem[] = [
     description: 'Turismo y recuperación post-carrera.',
     idealFor: 'Viaje con familia',
     priceFrom: 'USD 1,500',
-    headerImage: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=1200&auto=format&fit=crop', 
+    headerImage: 'https://i.ibb.co/Y4yJ9LG1/COM-7396.jpg',
+    imagePosition: 'object-top',
     features: [
       '6 Noches Hotel Resort',
       'Actividad Post-Carrera (Relax)',
@@ -118,10 +120,16 @@ export const Packages: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-7xl mx-auto mb-6">
           {packages.map((pkg) => (
             <PackageCard key={pkg.id} pkg={pkg} onSelect={handleSelectPackage} />
           ))}
+        </div>
+
+        <div className="max-w-7xl mx-auto text-center mt-8">
+            <p className="text-gray-500 text-xs md:text-sm font-bold uppercase tracking-wide">
+                * Precio por persona en habitación base doble · sujeto a disponibilidad
+            </p>
         </div>
       </div>
     </section>

@@ -36,7 +36,7 @@ export const PackageCard: React.FC<Props> = ({ pkg, onSelect }) => {
          <img 
             src={pkg.headerImage} 
             alt={pkg.title} 
-            className="absolute inset-0 w-full h-full object-cover filter grayscale contrast-125 opacity-70 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700 ease-in-out"
+            className={`absolute inset-0 w-full h-full object-cover ${pkg.imagePosition || 'object-center'} filter grayscale contrast-125 opacity-70 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700 ease-in-out`}
          />
          {/* Gradient overlay for readability */}
          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>

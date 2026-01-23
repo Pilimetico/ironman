@@ -4,23 +4,23 @@ import { FaqItem } from '../types';
 
 const faqData: FaqItem[] = [
   {
-    question: "¿Puedo viajar con acompañante?",
-    answer: "Sí. Contáctanos para adaptar el paquete."
+    question: "Puedo Viajar con acompañante?",
+    answer: "Claro que si! Contanos cuantos y edades así podemos darte las mejores opciones."
   },
   {
-    question: "¿Qué pasa si cambio de plan?",
-    answer: "Revisamos las políticas de cancelación y flexibilidad vigentes."
+    question: "Tienen actividades extra a la carrera como bodegas, excursiones?",
+    answer: "Si! nos encanta mostrar nuestros lugares. Contanos tus ideas y lo armamos."
   },
   {
-    question: "¿Puedo llevar mi propia bici?",
-    answer: "Sí, por supuesto. Nuestro servicio de logística está diseñado para eso."
+    question: "Alquila Bicis?",
+    answer: "Por el momento no alquilamos."
   },
   {
-    question: "¿Formas de pago?",
-    answer: "Transferencia, efectivo, criptomonedas. Consultar."
+    question: "Formas de Pago?",
+    answer: "Transferencia, tarjeta, criptos. Consultar."
   },
   {
-    question: "¿Política de cancelación?",
+    question: "Políticas de cancelación?",
     answer: "Detallada en el contrato de adhesión al momento de reservar."
   }
 ];
