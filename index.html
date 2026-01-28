@@ -2,7 +2,7 @@
 <html lang="es" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
     <title>Ironman 70.3 San Juan | Travel Packages</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -13,6 +13,9 @@
       tailwind.config = {
         theme: {
           extend: {
+            screens: {
+              'xs': '375px',
+            },
             fontFamily: {
               sans: ['Montserrat', 'sans-serif'],
               condensed: ['"Barlow Condensed"', 'sans-serif'],
@@ -20,8 +23,8 @@
             },
             colors: {
               iron: {
-                red: '#ffa019', // Updated to the new predominant orange/gold color
-                dark: '#050505', // Deep black
+                red: '#ffa019', 
+                dark: '#050505', 
                 charcoal: '#111111',
                 gray: '#222222',
                 silver: '#E5E5E5',
@@ -50,7 +53,7 @@
     </script>
     <style>
       body {
-        background-color: #000000;
+        background-color: #050505;
         color: #ffffff;
         overflow-x: hidden;
       }
@@ -65,7 +68,7 @@
         background-image: url('https://grainy-gradients.vercel.app/noise.svg');
         opacity: 0.05;
         pointer-events: none;
-        z-index: 9999;
+        z-index: 50;
       }
 
       /* Brutalist Scrollbar */

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Star, ArrowRight, Shield } from 'lucide-react';
+import { Check, Star, ArrowRight } from 'lucide-react';
 import { PackageItem } from '../types';
 import { Button } from './ui/Button';
 
@@ -56,14 +56,6 @@ export const PackageCard: React.FC<Props> = ({ pkg, onSelect }) => {
                 <span className="block text-gray-500 text-[10px] font-mono uppercase mb-1">Duración</span>
                 <span className="text-4xl font-condensed font-bold text-white">{pkg.nights} <span className="text-lg text-gray-400 font-normal">Noches</span></span>
             </div>
-            {isRecommended && (
-                 <div className="text-right">
-                     <div className="inline-flex items-center gap-1 text-green-400 bg-green-400/10 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">
-                        <Shield className="w-3 h-3" />
-                        Seguro Incluido
-                     </div>
-                 </div>
-            )}
         </div>
 
         {/* Pricing Block */}

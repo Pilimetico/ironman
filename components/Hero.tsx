@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from './ui/Button';
 
 export const Hero: React.FC = () => {
@@ -11,10 +11,10 @@ export const Hero: React.FC = () => {
     <div className="relative h-screen min-h-[800px] flex flex-col overflow-hidden bg-iron-dark">
       {/* Background Image with gritty treatment */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-black/40 z-10"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-iron-dark via-transparent to-transparent z-20"></div>
-        <img 
-          src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=2670&auto=format&fit=crop" 
+        <div className="absolute inset-0 bg-black/40 z-10 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-iron-dark via-transparent to-transparent z-20 pointer-events-none"></div>
+        <img
+          src="https://i.ibb.co/LdFXzwr4/FOTO-Principal-HERO.png"
           alt="Ironman Cyclist" 
           className="w-full h-full object-cover object-center grayscale contrast-125 opacity-70"
         />
@@ -26,7 +26,9 @@ export const Hero: React.FC = () => {
             {/* Top Tag */}
             <div className="inline-flex items-center gap-2 border border-white/20 bg-black/50 backdrop-blur px-3 py-1 mb-6">
               <div className="w-2 h-2 bg-iron-red animate-pulse"></div>
-              <span className="text-white font-mono text-[10px] uppercase tracking-[0.3em]">Travel Logistics by WANAKO</span>
+              <span className="text-white font-mono text-[10px] uppercase tracking-[0.3em]">
+                Travel Logistics by WANAKO
+              </span>
             </div>
 
             {/* Massive Typography */}
@@ -46,7 +48,7 @@ export const Hero: React.FC = () => {
                 onClick={scrollToPackages} 
                 size="lg" 
                 variant="primary"
-                className="w-full md:w-auto"
+                className="w-full md:w-auto whitespace-nowrap"
               >
                 RESERVAR PAQUETE <ArrowRight className="w-6 h-6 ml-2" />
               </Button>

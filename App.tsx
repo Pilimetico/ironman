@@ -5,7 +5,7 @@ import { ValueProps } from './components/ValueProps';
 import { Packages } from './components/Packages';
 import { BikeLogistics } from './components/BikeLogistics';
 import { Process } from './components/Process';
-import { Trust } from './components/Trust';
+import { PreviousEdition } from './components/PreviousEdition';
 import { FAQ } from './components/FAQ';
 import { ReservationForm } from './components/ReservationForm';
 import { Footer } from './components/Footer';
@@ -19,7 +19,7 @@ function App() {
       <ValueProps />
       <BikeLogistics />
       <Process />
-      <Trust />
+      <PreviousEdition />
       <FAQ />
       <ReservationForm />
       <Footer />

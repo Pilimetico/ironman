@@ -14,8 +14,16 @@ export const Header: React.FC = () => {
     // Countdown Logic
     const now = new Date();
     let targetYear = now.getFullYear();
-    if (now.getMonth() > 10) targetYear += 1;
-    const targetDate = new Date(targetYear, 10, 3, 7, 0, 0).getTime(); 
+    
+    // Mes 2 es Marzo (0 = Enero, 1 = Febrero, 2 = Marzo)
+    const eventDateThisYear = new Date(targetYear, 2, 29, 7, 0, 0);
+
+    // Si la fecha ya pasó este año, apuntar al próximo
+    if (now.getTime() > eventDateThisYear.getTime()) {
+      targetYear += 1;
+    }
+
+    const targetDate = new Date(targetYear, 2, 29, 7, 0, 0).getTime(); 
 
     const updateTimer = () => {
       const currentTime = new Date().getTime();

@@ -3,8 +3,8 @@ import { Calendar, Truck, PackageCheck, ShieldCheck, ArrowRight, AlertTriangle }
 import { Button } from './ui/Button';
 
 export const BikeLogistics: React.FC = () => {
-  const handleWhatsApp = () => {
-    window.location.href = 'https://wa.me/14434687891?text=Hola! Quiero reservar el traslado de bicicleta para Ironman 70.3 San Juan ($300.000).';
+  const handleReservation = () => {
+    window.open('https://docs.google.com/forms/d/e/1FAIpQLSdUcFzxWouT30CkI09iRx-NXmt36EPUnB_JCX84yNJ11xP1Dw/viewform?usp=publish-editor', '_blank');
   };
 
   return (
@@ -23,13 +23,15 @@ export const BikeLogistics: React.FC = () => {
           <div className="lg:w-2/3">
              <div className="mb-12">
                 <div className="inline-flex items-center gap-2 text-iron-red font-mono text-xs uppercase tracking-[0.2em] font-bold mb-4 border border-iron-red/30 px-3 py-1 bg-iron-red/5 rounded">
-                    <Truck className="w-4 h-4" /> Logística Oficial
+                    <Truck className="w-4 h-4" /> 
+                    <span>Logística Oficial</span>
                 </div>
                 <h2 className="text-5xl md:text-7xl font-condensed font-black uppercase leading-[0.9] mb-6">
-                  Traslado de <br/><span className="text-white">Bicicleta</span>
+                  Traslado de <br/>
+                  <span className="text-white">Bicicleta</span>
                 </h2>
                 <p className="text-xl text-gray-400 font-medium leading-relaxed max-w-2xl">
-                   Servicio integral puerta a puerta CABA — San Juan. Tu bicicleta viaja en cajas profesionales y llega lista para el Check-in.
+                  Servicio integral puerta a puerta CABA — San Juan. Tu bicicleta viaja en cajas profesionales y llega lista para el Check-in.
                 </p>
              </div>
 
@@ -121,12 +123,12 @@ export const BikeLogistics: React.FC = () => {
                             <div className="w-full bg-orange-50 p-3 mb-6 rounded border border-orange-100 flex items-center gap-3 text-left">
                                 <AlertTriangle className="w-5 h-5 text-iron-red flex-shrink-0" />
                                 <p className="text-xs text-black font-medium leading-tight">
-                                    <span className="font-bold text-iron-red">¡Quedan pocos lugares!</span> para esta tarifa promocional.
+                                     ¡Quedan pocos lugares! para esta tarifa promocional.
                                 </p>
                             </div>
 
                             <Button 
-                                onClick={handleWhatsApp} 
+                                onClick={handleReservation} 
                                 fullWidth 
                                 variant="primary" 
                                 size="md" 
@@ -134,6 +136,10 @@ export const BikeLogistics: React.FC = () => {
                             >
                                 QUIERO EL TRASLADO <ArrowRight className="w-5 h-5 ml-2" />
                             </Button>
+                            
+                            <p className="mt-4 text-xs font-medium text-gray-500 italic">
+                                Completa el formulario para asegurar tu lugar y nos comunicaremos con vos.
+                            </p>
                         </div>
 
                     </div>

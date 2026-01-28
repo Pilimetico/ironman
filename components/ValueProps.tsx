@@ -49,10 +49,10 @@ export const ValueProps: React.FC = () => {
           {benefits.map((benefit, idx) => (
             <div 
               key={idx} 
-              className="relative flex flex-col border border-gray-100 group transition-none"
+              className="relative flex flex-col border border-gray-100 group transition-none h-full"
             >
-              {/* Top Text Block */}
-              <div className={`p-6 pt-12 pb-8 min-h-[220px] md:min-h-[240px] flex flex-col justify-start relative z-10 transition-colors ${benefit.active ? 'bg-iron-red' : 'bg-iron-charcoal'}`}>
+              {/* Top Text Block - Added flex-1 to fill space evenly */}
+              <div className={`p-6 pt-12 pb-8 min-h-[220px] md:min-h-[240px] flex-1 flex flex-col justify-start relative z-10 transition-colors ${benefit.active ? 'bg-iron-red' : 'bg-iron-charcoal'}`}>
                 <div className={`mb-5 ${benefit.active ? 'text-black' : 'text-white'}`}>
                   {benefit.icon}
                 </div>
@@ -64,25 +64,24 @@ export const ValueProps: React.FC = () => {
                 </p>
               </div>
 
-              {/* Bottom Image Block - Slightly More Visible */}
-              <div className="relative h-[250px] md:h-[300px] bg-black overflow-hidden">
+              {/* Bottom Image Block - Added flex-none to maintain height */}
+              <div className="relative h-[250px] md:h-[300px] flex-none bg-gray-900 overflow-hidden">
                  <img 
                     src={benefit.image} 
                     alt={benefit.title} 
-                    className="absolute inset-0 w-full h-full object-cover grayscale-[0.1] blur-[0.5px] opacity-100 md:opacity-85 contrast-[1.1] brightness-[0.85] md:brightness-[0.55] transition-none"
+                    className="absolute inset-0 w-full h-full object-cover opacity-100 brightness-[1.1] md:brightness-[0.95] contrast-[1.05] transition-none"
                  />
                  
-                 {/* Intense Dark Gradients (Black Fade) - Lighter on Mobile */}
-                 <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/60 md:from-black/70 md:to-black/80"></div>
-                 <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-black/10 md:from-black/30 md:to-black/30"></div>
+                 {/* Reduced Gradients intensity so image is clearer */}
+                 <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/50 md:from-black/40 md:to-black/70"></div>
                  
                  {/* Intermittent Point Marker */}
-                 <div className="absolute bottom-4 left-4 flex items-center">
-                    <div className={`w-2.5 h-2.5 rounded-full ${benefit.active ? 'bg-iron-red animate-pulse shadow-[0_0_12px_rgba(255,160,25,1)]' : 'bg-white/10'}`}></div>
+                 <div className="absolute bottom-4 left-4 flex items-center z-20">
+                    <div className={`w-2.5 h-2.5 rounded-full ${benefit.active ? 'bg-iron-red animate-pulse shadow-[0_0_12px_rgba(255,160,25,1)]' : 'bg-white'}`}></div>
                  </div>
 
                  {/* Subtle Corner Detail */}
-                 <div className="absolute top-0 right-0 w-8 h-8 opacity-20">
+                 <div className="absolute top-0 right-0 w-8 h-8 opacity-40 z-20">
                     <div className="absolute top-2 right-2 w-full h-px bg-white"></div>
                     <div className="absolute top-2 right-2 h-full w-px bg-white"></div>
                  </div>

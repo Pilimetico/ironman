@@ -14,7 +14,7 @@ const packages: PackageItem[] = [
     headerImage: 'https://i.ibb.co/TMYr5XpY/IMG-20240406-081056073.jpg',
     imagePosition: 'object-[50%_75%]',
     features: [
-      '3 Noches Hotel 4*',
+      '3 Noches en Hotel*',
       'Desayuno Nutricional',
       'Traslados Aeropuerto',
       'Logística Día de Carrera'
@@ -29,9 +29,9 @@ const packages: PackageItem[] = [
     idealFor: 'El más elegido (80%)',
     priceFrom: 'USD 1,250',
     isRecommended: true,
-    headerImage: 'https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?q=80&w=1200&auto=format&fit=crop', 
+    headerImage: 'https://i.ibb.co/B5mCvxFh/Del-Bono-Central-PAQUETE-PRO-EXPERIENCE.png', 
     features: [
-      '5 Noches Hotel 4* Superior',
+      '5 Noches Hotel Bono Central ',
       'Early Check-in / Late Check-out',
       'Mecánica de Bici prioritaria',
       'Reconocimiento de circuito',
@@ -46,10 +46,10 @@ const packages: PackageItem[] = [
     description: 'Turismo y recuperación post-carrera.',
     idealFor: 'Viaje con familia',
     priceFrom: 'USD 1,500',
-    headerImage: 'https://i.ibb.co/Y4yJ9LG1/COM-7396.jpg',
+    headerImage: 'https://i.ibb.co/vCqTVPw7/Del-Bono-Park-Paquete-FULL-WEEK.png',
     imagePosition: 'object-top',
     features: [
-      '6 Noches Hotel Resort',
+      '6 Noches Hotel Bono Park',
       'Actividad Post-Carrera (Relax)',
       'Cena de Celebración',
       'Logística para acompañantes',
